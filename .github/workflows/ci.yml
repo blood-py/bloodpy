@@ -39,8 +39,10 @@ jobs:
     strategy:
       fail-fast: false
       # Blood requires macOS 15.0+ for macos-arm64 (see docs/targets.md).
+      # Temporarily running Ubuntu only because macos-15 runners hit GitHub queue
+      # capacity timeouts and cancelled the CI run; re-add macos-15 when available.
       matrix:
-        os: [ubuntu-latest, macos-15]
+        os: [ubuntu-latest]
     steps:
       - uses: actions/checkout@v4
 
