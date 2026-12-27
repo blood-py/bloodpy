@@ -133,12 +133,14 @@ def test_build_compiler_command_and_blood_cpu(monkeypatch: pytest.MonkeyPatch) -
         emit_header=True,
         blood_cpu=None,
     )
+    output_path = Path("/tmp/libfast_math.so")
+    header_path = Path("/tmp/fast_math.h")
     cmd = build_compiler_command(
         Path("/usr/bin/blood"),
         linux_cfg,
         target_name="_bloodpy_shim",
-        output_path=Path("/tmp/libfast_math.so"),
-        header_path=Path("/tmp/fast_math.h"),
+        output_path=output_path,
+        header_path=header_path,
         rt_prefix="bloodpy_fast_math",
     )
     for token in (
@@ -150,11 +152,11 @@ def test_build_compiler_command_and_blood_cpu(monkeypatch: pytest.MonkeyPatch) -
         "--rt-prefix",
         "bloodpy_fast_math",
         "--emit-header",
-        "/tmp/fast_math.h",
+        str(header_path),
         "--target",
         "x86_64-unknown-linux-gnu",
         "-o",
-        "/tmp/libfast_math.so",
+        str(output_path),
     ):
         assert token in cmd
 

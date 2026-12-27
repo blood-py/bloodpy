@@ -43,11 +43,10 @@ dev = [
   "twine>=5.0",
 ]
 
-# TODO: Replace <username> with the final GitHub owner before publishing v0.1.0.
 [project.urls]
-Homepage = "https://github.com/<username>/bloodpy"
-Repository = "https://github.com/<username>/bloodpy"
-Issues = "https://github.com/<username>/bloodpy/issues"
+Homepage = "https://github.com/blood-py/bloodpy"
+Repository = "https://github.com/blood-py/bloodpy"
+Issues = "https://github.com/blood-py/bloodpy/issues"
 
 [project.scripts]
 bloodpy = "bloodpy.cli:main"
