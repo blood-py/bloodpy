@@ -1,0 +1,68 @@
+# Build configuration for packaging `bloodpy` itself.
+#
+# Downstream Blood-to-Python extension projects should instead declare:
+#
+#   [build-system]
+#   requires = ["bloodpy>=0.1.0"]
+#   build-backend = "bloodpy"
+#
+#   [tool.bloodpy]
+#   abi = "c"           # "c" (default in v0.1) | "cpython" (planned for v0.2+)
+#   profile = "release" # "release" | "dev"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bloodpy"
+version = "0.1.0"
+description = "PEP 517 build backend and CLI toolchain for building Python extensions in Blood."
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+readme = "README.md"
+keywords = ["blood", "ffi", "pep517", "wheel", "ctypes", "build-backend"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Build Tools",
+  "Typing :: Typed",
+]
+dependencies = [
+  "packaging>=23.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "build>=1.2",
+  "twine>=5.0",
+]
+
+# TODO: Replace <username> with the final GitHub owner before publishing v0.1.0.
+[project.urls]
+Homepage = "https://github.com/<username>/bloodpy"
+Repository = "https://github.com/<username>/bloodpy"
+Issues = "https://github.com/<username>/bloodpy/issues"
+
+[project.scripts]
+bloodpy = "bloodpy.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bloodpy*"]
+
+[tool.setuptools.package-data]
+bloodpy = [
+  "_runtime/package.blood",
+  "_runtime/src/*.blood",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: tests that require a live blood compiler and clang toolchain",
+]

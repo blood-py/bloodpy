@@ -1,0 +1,23 @@
+# Python packaging & build artifacts
+build/
+dist/
+*.egg-info/
+*.whl
+__pycache__/
+*.py[cod]
+
+# Native build outputs & generated headers
+*.so
+*.dylib
+*.dll
+*.h
+
+# Tool caches & virtual environments
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Generated Blood C-ABI shim
+_bloodpy_shim.blood

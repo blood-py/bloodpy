@@ -1,0 +1,66 @@
+namespace fast_math
+
+// Example Blood extension exported to Python via bloodpy (abi = "c").
+// Aligned with official anomalyco/blood v0.0.25 docs:
+//   - `namespace`, dot paths, no `::`
+//   - `"$name"` interpolation for bare locals (docs/guide/language.md)
+//   - `fails { ... }` with `fail .Variant` (docs/guide/effects.md, SKILL.md)
+//   - Custom `pub service` + `pub layer` for `needs { Scale }` wired by
+//     `[tool.bloodpy.providers]` in pyproject.toml
+
+pub enum MathError {
+    DivisionByZero
+}
+
+pub service Scale {
+    fn factor() -> f64
+}
+
+pub layer Scale.Double: Scale {
+    fn factor() -> f64 {
+        2.0
+    }
+}
+
+/// Add two 64-bit signed integers.
+// @pyexport
+pub fn add(a: i64, b: i64) -> i64 {
+    a + b
+}
+
+/// Compute the 2D dot product of two vectors.
+// @pyexport
+pub fn dot2(ax: f64, ay: f64, bx: f64, by: f64) -> f64 {
+    ax * bx + ay * by
+}
+
+/// Return true when `n` is an even integer.
+// @pyexport
+pub fn is_even(n: i64) -> bool {
+    (n % 2) == 0
+}
+
+/// Build a greeting string using Blood string interpolation.
+// @pyexport(name = "greet_user")
+pub fn greet(name: str) -> str {
+    "Hello, $name!"
+}
+
+/// Divide two floating-point numbers, failing explicitly on division by zero.
+// @pyexport
+pub fn safe_div(a: f64, b: f64) -> f64 fails { MathError } {
+    if b == 0.0 {
+        fail .DivisionByZero
+    }
+    a / b
+}
+
+/// Scale a value using an injected `Scale` service effect and typed error handling.
+// @pyexport
+pub fn checked_scale(value: f64) -> f64 needs { Scale } fails { MathError } {
+    let factor = Scale.factor()
+    if factor == 0.0 {
+        fail .DivisionByZero
+    }
+    value * factor
+}

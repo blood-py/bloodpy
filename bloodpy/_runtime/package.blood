@@ -1,0 +1,6 @@
+// Local helper package for bloodpy C-ABI shims.
+// Contains only safe, documented Blood std APIs (no std.Unsafe, no std.os.Libc).
+Package {
+    name: "bloodpy_rt"
+    version: "0.1.0"
+}

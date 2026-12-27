@@ -1,0 +1,7 @@
+include LICENSE
+include README.md
+recursive-include bloodpy/_runtime *.blood
+prune docs
+prune skills
+prune tests
+prune examples

@@ -1,0 +1,40 @@
+namespace bloodpy_rt
+
+// Pure, safe runtime helpers for bloodpy C-ABI shims (Blood v0.0.25).
+//
+// Uses ONLY APIs verbatim documented in:
+//   - docs/guide/ffi.md (`[u8]`, `mut [u8]`, `mut [i32]`, no slice returns)
+//   - docs/guide/bytes.md (`std.text.from_utf8_slice`, `std.Malformed`)
+//   - docs/guide/language.md (`for i in 0..n`, `u64`, `i64`, `to_i64()`)
+//   - skills/blood/SKILL.md (`str.len() -> u64`, `str.byte(u64) -> u8`)
+//
+// Zero `std.Unsafe`, zero custom alloc/free, zero reliance on `defer` across
+// `_longjmp` traps: string returns write into a caller-allocated `mut [u8]`
+// buffer and return the required UTF-8 byte length (`i64 >= 0`), or a negative
+// status code on error (`-1` failure, `-2` malformed UTF-8 input).
+
+/// Write a status code into a 1-element `mut [i32]` output slice when present.
+pub fn set_status(mut status: [i32], code: i32) {
+    if status.len() > 0 {
+        status[0] = code
+    }
+}
+
+/// Copy UTF-8 bytes of `value` into caller-allocated `out`.
+///
+/// Always returns the required byte length (`>= 0`). When `value.len() > out.len()`,
+/// nothing is written so the Python caller can resize `out` and retry once.
+pub fn write_str_into(value: str, mut out: [u8]) -> i64 {
+    let needed: u64 = value.len()
+    if needed <= out.len() {
+        for i in 0..needed {
+            out[i] = value.byte(i)
+        }
+    }
+    needed.to_i64()
+}
+
+/// Decode a borrowed UTF-8 byte slice into an owned `str`.
+pub fn decode_utf8(bytes: [u8]) -> str fails { std.Malformed } {
+    std.text.from_utf8_slice(bytes)?
+}

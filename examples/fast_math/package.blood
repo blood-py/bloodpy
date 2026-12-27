@@ -1,0 +1,4 @@
+Package {
+    name: "fast_math"
+    version: "0.1.0"
+}
